@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "Minnal Admin",
+    "slug": "minnal-admin",
+    "scheme": "minnal",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.minnalfoods.admin"
+    },
+    "android": {
+      "package": "com.minnalfoods.admin"
+    },
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "asyncRoutes": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Minnal Admin to attach bill photos.",
+          "cameraPermission": "Allow Minnal Admin to photograph bills."
+        }
+      ]
+    ],
+    "web": {
+      "output": "single"
+    }
+  }
+}
