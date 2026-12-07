@@ -39,4 +39,4 @@ eas build -p ios --profile preview
 This gives an install link (ad hoc build) that works on registered iPhones only. For anyone else use TestFlight (`eas submit -p ios`).
 
 ## Web demo
-`docs/index.html` is a single-file web build of this prototype. Serve it with GitHub Pages (Settings > Pages > main branch, /docs folder).
+`docs/index.html` is the iOS design prototype as a single self-contained web page (all flows work with sample data). Serve it with GitHub Pages (Settings > Pages > main branch, /docs folder). Its source is `design/Main.dc.html`; `design/build-ios-html.py` rebuilds the page.
