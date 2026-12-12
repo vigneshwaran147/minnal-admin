@@ -231,7 +231,83 @@ main{padding:14px 14px 110px}.ib .lbl,.ib kbd{display:none}.card{padding:16px;bo
 .search{min-width:0;flex:1}.toast{bottom:96px}.tb{flex-wrap:nowrap;gap:8px}.tb .hi{min-width:0}.tb .hi b,.tb .hi div{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tb .hi b{font-size:14px}.ib{min-width:42px;padding:0 9px}.livep{font-size:0;gap:0}.hero .big{font-size:40px}.sbar{bottom:86px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important}}
 tr.fl td{animation:flash 2s}@keyframes flash{from{background:rgba(244,123,32,.28)}}
-</style></head><body><div id="app"></div><script>'use strict';
+/* sign-in */
+.login2{min-height:100vh;display:grid;grid-template-columns:1.1fr minmax(340px,480px);gap:48px;align-items:center;max-width:1180px;margin:0 auto;padding:40px 28px}
+.lbrand{position:relative;animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.lgw{width:112px;height:112px;border-radius:50%;padding:5px;background:conic-gradient(from 0deg,#F47B20,#8B95FF,#45E3A2,#F47B20);animation:spin 8s linear infinite;box-shadow:0 18px 50px rgba(244,123,32,.35)}
+.lgo{width:100%;height:100%;border-radius:50%;display:block;background:#fff;object-fit:cover;animation:spin 8s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ltitle{font-size:clamp(40px,6vw,72px);font-weight:800;line-height:1;letter-spacing:-.04em;margin:26px 0 12px;background:linear-gradient(95deg,var(--tx) 35%,#FF9A3D 70%,#8B95FF);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out infinite alternate}
+@keyframes shine{to{background-position:100% center}}
+.ltitle span{display:block;font:700 15px 'Plus Jakarta Sans',sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--mu);-webkit-text-fill-color:var(--mu);margin-top:14px}
+.ltag{font-size:17px;color:var(--mu);max-width:440px;margin:0 0 26px}
+.lstats{display:flex;gap:12px;flex-wrap:wrap}.lstats>div{padding:14px 18px;border-radius:18px;background:var(--gl);border:1px solid var(--bd);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);min-width:120px}
+.lstats b{display:block;font-family:Sora,sans-serif;font-size:24px;font-weight:800}.lstats div>span{font-size:12.5px;color:var(--mu);font-weight:700}
+.floats{position:relative;height:150px;margin-top:22px}
+.fc{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:14px;background:var(--gl2);border:1px solid var(--bd);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,.25);animation:float 6s ease-in-out infinite;animation-delay:var(--d)}
+.fc em{font-style:normal;color:var(--mu)}.fc .ico{color:var(--gr)}
+.fc:nth-child(1){left:0;top:0}.fc:nth-child(2){left:22%;top:54px}.fc:nth-child(3){left:6%;top:108px}
+@keyframes float{50%{transform:translateY(-10px)}}
+.lcard{padding:30px;animation:rise .8s .15s cubic-bezier(.2,.8,.2,1) both}.lcard h2{font-size:28px;font-weight:800;margin:0}
+.iw{position:relative;display:flex;align-items:center}.iw>.ico{position:absolute;left:14px;color:var(--mu);pointer-events:none}
+.iw input{padding-left:44px!important;min-height:52px!important}.iw input:focus+.eye,.iw:focus-within>.ico{color:var(--ac)}
+.eye{position:absolute;right:6px;min-height:40px;padding:0 12px;border:0;border-radius:10px;background:var(--gl2);font-weight:700;font-size:12.5px;cursor:pointer}
+.chk{display:inline-flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;min-height:40px}.chk input{width:18px;height:18px;accent-color:#F47B20}
+.lerr{min-height:0;color:var(--rd);font-weight:700;font-size:13px}.lerr:not(:empty){margin:-4px 0 12px}
+.shake{animation:shake .45s}@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.spin{width:20px;height:20px;border-radius:50%;border:3px solid rgba(27,15,5,.25);border-top-color:#1B0F05;animation:spin .7s linear infinite}
+.ldiv{display:flex;align-items:center;gap:12px;margin:22px 0 14px;color:var(--mu);font-size:12.5px;font-weight:700}.ldiv::before,.ldiv::after{content:'';flex:1;height:1px;background:var(--bd)}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dm{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;border:1px solid var(--bd);background:var(--gl);cursor:pointer;text-align:left;transition:transform .2s cubic-bezier(.3,1.4,.5,1),border-color .2s,background .2s;animation:rise .5s both;animation-delay:calc(var(--i)*50ms + .4s)}
+.dm:hover{transform:translateY(-2px);border-color:var(--ac2);background:var(--gl2)}.dm:active{transform:scale(.97)}
+.dm span{min-width:0}.dm b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dm em{display:block;font-style:normal;font-size:11.5px;color:var(--mu)}
+.dm .bolt{width:30px!important;height:30px!important;border-radius:10px}
+.slogo{width:42px;height:42px;border-radius:50%;background:#fff;flex:0 0 auto;box-shadow:0 6px 20px rgba(244,123,32,.35)}
+.logo span{font-size:17px}
+@media(max-width:900px){.login2{grid-template-columns:1fr;gap:26px;padding:28px 16px}.floats{display:none}.lgw{width:84px;height:84px}.ltitle{margin-top:18px}.ltag{font-size:15px}}
+/* dropdown */
+.dd{position:relative;display:inline-block}
+.ddb{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 12px 6px 8px;border-radius:16px;border:1px solid var(--bd);background:var(--in);cursor:pointer;min-width:230px;text-align:left;transition:border-color .2s,box-shadow .2s,background .2s}
+.ddb:hover{border-color:var(--bd2);background:var(--gl2)}.ddb[aria-expanded=true]{border-color:var(--ac2);box-shadow:0 0 0 4px rgba(244,123,32,.18)}
+.ddt{flex:1;min-width:0;line-height:1.15}.ddt em{display:block;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}.ddt b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{color:var(--mu);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}.ddb[aria-expanded=true] .chev{transform:rotate(180deg);color:var(--ac)}
+.ddm{position:absolute;top:calc(100% + 8px);left:0;min-width:max(100%,290px);width:max-content;max-width:min(340px,90vw);z-index:120;padding:8px;border-radius:18px;background:var(--gl2);border:1px solid var(--bd2);-webkit-backdrop-filter:blur(30px) saturate(150%);backdrop-filter:blur(30px) saturate(150%);box-shadow:var(--sh);transform-origin:top left;animation:ddin .28s cubic-bezier(.3,1.3,.5,1);max-height:60vh;overflow:auto}
+[data-theme=dark] .ddm{background:#151B4D}[data-theme=light] .ddm{background:#fff}
+.ddm.r{left:auto;right:0;transform-origin:top right}
+@keyframes ddin{from{opacity:0;transform:translateY(-6px) scale(.95)}}
+.ddm input{width:100%;min-height:42px;border-radius:12px;border:1px solid var(--bd);background:var(--in);padding:0 12px;margin-bottom:6px;outline:0}.ddm input:focus{border-color:var(--ac2)}
+.ddo{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 10px;border:0;border-radius:12px;background:none;cursor:pointer;text-align:left;animation:rise .3s both;animation-delay:calc(var(--i,0)*22ms)}
+.ddo:hover,.ddo:focus-visible{background:var(--gl3);outline:0}.ddo[aria-selected=true]{background:color-mix(in srgb,var(--ac2) 16%,transparent)}
+.ddo .ddx{flex:1;min-width:0}.ddo b{display:block;font-size:13.5px}.ddo em{display:block;font-style:normal;font-size:12px;color:var(--mu)}.ddo .ok{color:var(--ac);opacity:0}.ddo[aria-selected=true] .ok{opacity:1}
+.field select,select.search{-webkit-appearance:none;appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23F47B20' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;cursor:pointer}
+/* sales */
+.fbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px;margin-bottom:18px;border-radius:22px;position:relative;z-index:5}.fsp{flex:1}
+.shero{display:grid;grid-template-columns:minmax(260px,1.2fr) minmax(260px,1fr);gap:26px;margin-bottom:18px;background:linear-gradient(135deg,rgba(47,59,217,.30),rgba(244,123,32,.12) 75%),var(--gl);padding:26px}
+.shl{display:flex;flex-direction:column;gap:12px}.shl .big{margin:2px 0 0}
+.tgt{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:16px;background:var(--in);border:1px solid var(--bd)}
+.ins{display:flex;flex-direction:column;gap:10px;justify-content:center}.in{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;background:var(--gl);border:1px solid var(--bd);animation:rise .6s both}.in:nth-child(2){animation-delay:.1s}.in:nth-child(3){animation-delay:.2s}
+.dl{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}.dl.up{background:color-mix(in srgb,var(--gr) 16%,transparent);color:var(--gr)}.dl.dn{background:color-mix(in srgb,var(--rd) 16%,transparent);color:var(--rd)}
+.mcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:18px}
+.mc{text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:10px;color:var(--tx);font:inherit;overflow:hidden}
+.mc:hover{transform:translateY(-4px);border-color:var(--bd2)}.mc:active{transform:scale(.98)}
+.mc.sel{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent),0 18px 40px rgba(0,0,0,.3);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 18%,transparent),transparent 70%),var(--gl)}
+.mch{display:flex;align-items:center;gap:10px}.mch b{flex:1}.mcv{font-family:Sora,sans-serif;font-size:30px;font-weight:800;letter-spacing:-.02em}
+.mcf{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.mini{width:120px;height:36px}
+.mcbar{height:6px;border-radius:6px;background:var(--track);overflow:hidden}.mcbar i{display:block;height:100%;background:var(--c);border-radius:6px}.enter .mcbar i{animation:growx 1s .2s both}
+.mct{font-size:11.5px;color:var(--mu);font-weight:700}
+.avl{position:absolute;left:0;right:0;border-top:2px dashed color-mix(in srgb,var(--tx) 35%,transparent);z-index:2;pointer-events:none}.avl span{position:absolute;right:0;top:-24px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:8px;background:var(--in);border:1px solid var(--bd)}
+.bc{position:relative}.bst{font-size:10.5px;font-weight:800;color:var(--on);background:linear-gradient(135deg,#FFA24D,#F47B20);padding:2px 7px;border-radius:7px;margin-bottom:5px;white-space:nowrap;animation:pop .6s .8s both cubic-bezier(.3,1.6,.5,1)}
+.bc.best .bs{box-shadow:0 0 22px rgba(244,123,32,.45)}
+.lb{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border-radius:16px;border:1px solid transparent;background:none;cursor:pointer;text-align:left;transition:background .2s,border-color .2s,transform .2s}.lb:hover{background:var(--gl2);transform:translateX(4px)}.lb[aria-pressed=true]{border-color:var(--ac2);background:color-mix(in srgb,var(--ac2) 10%,transparent)}
+.lbm{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.lbt{display:flex;justify-content:space-between;gap:8px;align-items:center}.lbt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12.5px;flex:0 0 auto;background:var(--gl2);color:var(--mu)}
+.rk1{background:linear-gradient(135deg,#FFE08A,#F5B400);color:#3A2A00;box-shadow:0 0 16px rgba(245,180,0,.5)}.rk2{background:linear-gradient(135deg,#F1F3F8,#AEB6C8);color:#222}.rk3{background:linear-gradient(135deg,#FFC59A,#C8763A);color:#2B1402}
+.eflt{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.er{display:flex;align-items:center;gap:12px;padding:10px 4px;border-top:1px solid var(--bd)}.er:first-child{border-top:0}.er.fl{animation:flash 2s;border-radius:12px}
+@media(max-width:960px){.shero{grid-template-columns:1fr}.mcs{grid-template-columns:1fr}}
+@media(max-width:760px){.ddb{min-width:0;width:100%}.dd{flex:1 1 100%}.fbar .seg{flex:1 1 100%}.mcv{font-size:26px}}
+</style></head><body><div id="app"></div><script>const LOGO="data:image/jpeg;base64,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";
+'use strict';
 // ===== helpers
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -286,14 +362,14 @@ function seedData() {
   const stock = {};
   sites.forEach(s => { stock[s.id] = {}; ITEMS.forEach(it => { stock[s.id][it.id] = Math.round(Math.round(it.base * s.size) * (0.5 + R() * 0.75)); }); });
   const sales = []; let sid = 1;
-  for (let d = 0; d < 30; d++) {
+  for (let d = 0; d < 60; d++) {
     const date = addDays(TODAY, -d), dow = new Date(date + 'T00:00:00').getDay();
     sites.forEach(s => {
       const f = dow === 0 ? (s.type === 'School' ? 0 : 0.3) : dow === 6 ? (s.type === 'School' ? 0.35 : 0.55) : 1;
       if (!f) return;
       let total = s.target * f * (0.88 + R() * 0.24);
       if (d === 0) total *= ['eastwood', 'stjoseph'].includes(s.id) ? 1 : 0.5 + R() * 0.2;
-      const upi = Math.round(total * 0.55 / 10) * 10, cash = Math.round(total * 0.26 / 10) * 10, card = Math.round(total * 0.19 / 10) * 10;
+      const us = 0.5 + R() * 0.1, cs = 0.22 + R() * 0.08, upi = Math.round(total * us / 10) * 10, cash = Math.round(total * cs / 10) * 10, card = Math.round(total * (1 - us - cs) / 10) * 10;
       [['upi', upi], ['cash', cash], ['card', card]].forEach(([mode, amt], k) => sales.push({ id: 's' + sid++, siteId: s.id, mode, amt, date, ts: d === 0 ? now - (90 - k * 25) * 60000 : new Date(date + 'T' + (12 + k) + ':30:00').getTime() }));
     });
   }
@@ -335,7 +411,7 @@ function seedData() {
 }
 
 // ===== state
-const KEY = 'minnal-web-v2';
+const KEY = 'minnal-web-v3';
 let S, UI = { role: null, siteId: null, view: 'live', canteen: null, period: '7d', site: 'all', stockTab: 'matrix', peopleTab: 'dir', moneyTab: 'over', q: '', pq: '', vf: 'all', mcat: 'All', xk: 'all' };
 function load() { try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && v.v === 1) return v; } catch (e) { } return null; }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { try { const c = JSON.parse(JSON.stringify(S)); c.expenses.forEach(e => delete e.photo); localStorage.setItem(KEY, JSON.stringify(c)); } catch (e2) { } } }
@@ -437,9 +513,9 @@ function lineChart(key, pts, w, h, fmt) {
   const lab = pts.map((p, i) => (i === pts.length - 1 || ((pts.length <= 8 || i % Math.ceil(pts.length / 7) === 0) && (pts.length <= 8 || pts.length - 1 - i >= Math.ceil(pts.length / 7) * .7))) ? `<text x="${X(i)}" y="${h - 6}" text-anchor="${i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle'}">${esc(p.l)}</text>` : '').join('');
   return `<svg class="lc" data-line="${key}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Trend: ${esc(pts.map(p => p.l + ' ' + fmt(p.v)).slice(-7).join(', '))}"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F47B20" stop-opacity=".42"/><stop offset="1" stop-color="#F47B20" stop-opacity="0"/></linearGradient><linearGradient id="${g}s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8B95FF"/><stop offset="1" stop-color="#FF9A3D"/></linearGradient></defs>${grid}<path class="ar" d="${d} L${last[0]} ${h - pad.b} L${pad.l} ${h - pad.b} Z" fill="url(#${g})"/><path class="ln" pathLength="1" d="${d}" fill="none" stroke="url(#${g}s)" stroke-width="3.5" stroke-linecap="round"/><circle cx="${last[0]}" cy="${last[1]}" r="6" fill="#FF9A3D" stroke="#fff" stroke-width="3"/>${lab}<g class="hov"><line class="hx" y1="${pad.t}" y2="${h - pad.b}" stroke="#FF9A3D" stroke-width="1.5" stroke-dasharray="4 4"/><circle class="hd" r="7" fill="#fff" stroke="#F47B20" stroke-width="3"/></g><rect class="hit" x="0" y="0" width="${w}" height="${h}" fill="transparent"/></svg>`;
 }
-function bars(cols, h, mode) {
-  const v = c => mode === 'all' ? c.total : c[mode], mx = Math.max(...cols.map(v), 1);
-  return `<div class="bars" style="height:${h}px">${cols.map((c, i) => `<div class="bc" style="--i:${i}" data-tip="${esc(c.tip || c.l)}\n${mode === 'all' ? 'Total ' + inr(c.total) + '\nUPI ' + inr(c.upi) + ' · Cash ' + inr(c.cash) + ' · Card ' + inr(c.card) : MODES[mode] + ' ' + inr(c[mode])}"><div class="bs" style="height:${Math.max(1.5, v(c) / mx * 100)}%">${mode === 'all' ? ['card', 'cash', 'upi'].map(m => `<i style="flex:${c[m] || .001};background:${MC[m]}"></i>`).join('') : `<i style="flex:1;background:${MC[mode]}"></i>`}</div></div>`).join('')}</div><div class="bxl">${cols.map((c, i) => `<span>${cols.length > 16 && i % 3 ? '' : esc(c.l)}</span>`).join('')}</div>`;
+function bars(cols, h, mode, extra) {
+  const v = c => mode === 'all' ? c.total : c[mode], mx = Math.max(...cols.map(v), 1) * (extra ? 1.12 : 1), avg = sum(cols, v) / (cols.length || 1), bi = cols.reduce((b, c, i) => v(c) > v(cols[b]) ? i : b, 0);
+  return `<div class="bars" style="height:${h}px">${extra && cols.length > 1 ? `<div class="avl" style="bottom:${avg / mx * 100}%"><span>Avg ${lk(avg)}</span></div>` : ''}${cols.map((c, i) => `<div class="bc ${extra && i === bi && v(c) ? 'best' : ''}" style="--i:${i}" data-tip="${esc(c.tip || c.l)}\n${mode === 'all' ? 'Total ' + inr(c.total) + '\nUPI ' + inr(c.upi) + ' · Cash ' + inr(c.cash) + ' · Card ' + inr(c.card) : MODES[mode] + ' ' + inr(c[mode])}">${extra && i === bi && v(c) ? '<span class="bst">Best</span>' : ''}<div class="bs" style="height:${Math.max(1.5, v(c) / mx * 100)}%">${mode === 'all' ? ['card', 'cash', 'upi'].map(m => `<i style="flex:${c[m] || .001};background:${MC[m]}"></i>`).join('') : `<i style="flex:1;background:${MC[mode]}"></i>`}</div></div>`).join('')}</div><div class="bxl">${cols.map((c, i) => `<span>${cols.length > 16 && i % 3 ? '' : esc(c.l)}</span>`).join('')}</div>`;
 }
 const seg = (k, items, cur, a) => `<div class="seg" data-k="${k}" role="tablist">${items.map(([v, l]) => `<button type="button" role="tab" aria-selected="${String(cur) === String(v)}" class="${String(cur) === String(v) ? 'on' : ''}" data-a="${a}" data-v="${esc(v)}">${l}</button>`).join('')}<i class="ind" aria-hidden="true"></i></div>`;
 const step = (a, id, val) => `<span class="step"><button type="button" data-a="${a}" data-id="${esc(id)}" data-d="-1" aria-label="Decrease">−</button><b>${val}</b><button type="button" data-a="${a}" data-id="${esc(id)}" data-d="1" aria-label="Increase">+</button></span>`;
@@ -456,13 +532,26 @@ const kpi = (icon, c, l, v, sub, cls) => `<div class="kpi card"><div class="kh">
 const dayCols = (n, filt) => dailyTotals(n).map(d => { const a = S.sales.filter(x => x.date === d.date && filt(x)); return { l: n > 10 ? new Date(d.date + 'T00:00:00').getDate() + '' : dayName(d.date), tip: dayName(d.date), total: sum(a, x => x.amt), upi: modeSum(a, 'upi'), cash: modeSum(a, 'cash'), card: modeSum(a, 'card') }; });
 
 // ===== login + shell
+const ACCTS = () => [{ u: 'admin@minnal.in', r: 'admin', n: 'Admin', d: 'All canteens' }, ...S.sites.map(x => ({ u: x.id + '@minnal.in', r: 'site', id: x.id, n: x.name, d: 'Site manager' }))];
+const DEMO_PW = 'Minnal@123';
 function loginView() {
-  return `<div class="login"><div class="lbox"><div class="lhero">${BOLT(56)}<h1>Every canteen.<br><em>One live board.</em></h1><p class="mu" style="font-size:16px;max-width:380px">Sales, stock, people, vendors and money for Minnal Foods, updating as it happens.</p><div class="leg" style="margin-top:20px"><span>${ic('check', 16)} 6 canteens</span><span>${ic('check', 16)} ${S.people.length} staff</span><span>${ic('check', 16)} ${S.vendors.length} vendors</span></div></div>
-  <div class="card" style="padding:22px"><div class="eyebrow" style="margin-bottom:12px">Sign in as</div>
-  <button class="pick adm" style="--i:0" data-a="login" data-r="admin">${BOLT(42)}<span><b style="font-size:16px">Admin</b><br><span class="mu sm">Every canteen, money, vendors and people</span></span><span class="go">${ic('arrow')}</span></button>
-  <div class="eyebrow" style="margin:16px 0 10px">Site manager · one canteen</div>
-  ${S.sites.map((s, i) => `<button class="pick" style="--i:${i + 1}" data-a="login" data-r="site" data-id="${s.id}">${av(s.name, 42)}<span><b>${esc(s.name)}</b><br><span class="mu sm">${esc(s.type)} · ${inr(todayTotal(s.id))} today</span></span><span class="go">${ic('arrow')}</span></button>`).join('')}
-  <p class="mu sm" style="text-align:center;margin:8px 0 0">Prototype with sample data. Changes stay in this browser.</p></div></div></div>`;
+  const today = sum(S.sales.filter(x => x.date === TODAY), x => x.amt);
+  return `<div class="login2"><section class="lbrand" aria-label="Minnal Foods">
+  <div class="lgw"><img class="lgo" src="${LOGO}" alt="Minnal Foods logo"></div>
+  <h1 class="ltitle">Minnal Foods<span>Canteen Operations</span></h1>
+  <p class="ltag">Sales, stock, people, vendors and money for every canteen, in one live board.</p>
+  <div class="lstats"><div><b>${cu('l-c', S.sites.length, 'n')}</b><span>Canteens</span></div><div><b>${cu('l-p', S.people.length, 'n')}</b><span>Staff</span></div><div><b>${cu('l-t', today, 'lk')}</b><span>Sold today</span></div></div>
+  <div class="floats" aria-hidden="true"><span class="fc" style="--d:0s">${av('Orion Tech Park', 26)} Orion <b>+₹420</b> <em>UPI</em></span><span class="fc" style="--d:-2s">${ic('check', 15)} Stock approved for Cityline</span><span class="fc" style="--d:-4s">${ic('target', 15)} Eastwood closed · cash matched</span></div></section>
+  <section class="lcard card"><h2>Sign in</h2><p class="mu" style="margin:6px 0 22px">Welcome back. Use your Minnal account.</p>
+  <form id="lf" novalidate autocomplete="on">
+  <div class="field"><label for="l-u">Email</label><div class="iw">${ic('users', 18)}<input id="l-u" type="email" autocomplete="username" placeholder="you@minnal.in" required></div></div>
+  <div class="field"><label for="l-p">Password</label><div class="iw">${ic('target', 18)}<input id="l-p" type="password" autocomplete="current-password" placeholder="Your password" required><button type="button" class="eye" data-a="pw-eye" aria-label="Show password" aria-pressed="false">Show</button></div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-2px 0 16px;flex-wrap:wrap"><label class="chk"><input type="checkbox" id="l-r" checked> Keep me signed in</label><button type="button" class="btn g s" style="color:var(--ac);padding:0 4px" data-a="forgot">Forgot password?</button></div>
+  <div id="lerr" class="lerr" role="alert"></div>
+  <button class="btn p xl" type="submit" id="lbtn">Sign in ${ic('arrow', 18)}</button></form>
+  <div class="ldiv"><span>or try a demo account</span></div>
+  <div class="demo">${ACCTS().map((x, i) => `<button type="button" class="dm" style="--i:${i}" data-a="demo" data-u="${x.u}" aria-label="Sign in as ${esc(x.n)}">${x.r === 'admin' ? BOLT(30) : av(x.n, 30)}<span><b>${esc(x.r === 'admin' ? 'Admin' : short(x.n))}</b><em>${esc(x.d)}</em></span></button>`).join('')}</div>
+  <p class="mu sm" style="margin:16px 0 0;text-align:center">Prototype: every demo account uses the password <b>${DEMO_PW}</b>.</p></section></div>`;
 }
 const ADMIN_NAV = [['live', 'Live', 'live'], ['canteens', 'Canteens', 'store'], ['sales', 'Sales', 'chart'], ['stock', 'Stock', 'box'], ['people', 'People', 'users'], ['money', 'Money', 'wallet'], ['vendors', 'Vendors', 'truck'], ['menu', 'Menu', 'menu']];
 const SITE_NAV = [['today', 'Today', 'sun'], ['ssales', 'Sales', 'chart'], ['sstock', 'Stock', 'box'], ['steam', 'Team', 'users'], ['sspend', 'Spend', 'receipt']];
@@ -470,7 +559,7 @@ function navBadge(v) { if (UI.role !== 'admin') return v === 'sstock' ? S.stockR
 function notifCount() { const a = approvals(); return UI.role === 'admin' ? a.stock.length + a.staff.length + alerts().length : S.stockReqs.filter(r => r.siteId === UI.siteId && r.status === 'ordered').length; }
 function shell(content) {
   const items = UI.role === 'admin' ? ADMIN_NAV : SITE_NAV, n = notifCount(), h = new Date().getHours(), gr = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
-  return `<div class="shell"><aside class="side" aria-label="Sections"><div class="logo">${BOLT(40)}<span>Minnal<small>${UI.role === 'admin' ? 'Live board' : esc(sname(UI.siteId))}</small></span></div>
+  return `<div class="shell"><aside class="side" aria-label="Sections"><div class="logo"><img class="slogo" src="${LOGO}" alt=""><span>Minnal Foods<small>${UI.role === 'admin' ? 'Live board' : esc(sname(UI.siteId))}</small></span></div>
   ${items.map(([v, l, i]) => { const b = navBadge(v); return `<button type="button" class="nv ${UI.view === v ? 'on' : ''}" data-a="go" data-v="${v}" ${UI.view === v ? 'aria-current="page"' : ''}>${ic(i)}<span class="t">${l}</span>${b ? `<span class="bd">${b}</span>` : ''}</button>`; }).join('')}
   <div class="sfoot">Sample data for demo.<br><button class="btn g s" style="padding:0;min-height:32px;color:var(--ac)" data-a="reset">Reset sample data</button></div></aside>
   <main id="main"><div class="tb"><div class="hi"><b>${gr}, ${UI.role === 'admin' ? 'Admin' : 'Manager'}</b><div>${new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}</div></div>
@@ -478,7 +567,7 @@ function shell(content) {
   <button class="ib" data-a="cmd" aria-label="Search and quick actions">${ic('search', 18)}<span class="lbl">Search</span><kbd>Ctrl K</kbd></button>
   <button class="ib" data-a="bell" aria-label="Notifications, ${n}">${ic('bell', 18)}${n ? `<span class="dot">${n}</span>` : ''}</button>
   <button class="ib" data-a="theme" aria-label="Switch to ${S.theme === 'dark' ? 'light' : 'dark'} theme">${ic(S.theme === 'dark' ? 'sun' : 'moon', 18)}</button>
-  <button class="ib" data-a="logout" aria-label="Switch role">${av(UI.role === 'admin' ? 'Admin' : sname(UI.siteId), 28)}<span class="lbl">Switch</span></button></div>${content}</main></div>`;
+  <button class="ib" data-a="logout" aria-label="Sign out">${av(UI.role === 'admin' ? 'Admin' : sname(UI.siteId), 28)}<span class="lbl">Sign out</span>${ic('out', 16)}</button></div>${content}</main></div>`;
 }
 
 // ===== admin: live
@@ -494,7 +583,7 @@ function liveView() {
   const q = [...ap.stock.map(r => `<div class="ap" id="ap-${r.id}">${av(sname(r.siteId))}<div class="t"><b>Stock · ${esc(sname(r.siteId))}</b><div class="mu sm">${reqLines(r)} · est. ${inr(reqCost(r))}</div></div><button class="btn s p" data-a="stk-ok" data-id="${r.id}">${ic('check', 16)} Approve and order</button><button class="btn s g" data-a="stk-no" data-id="${r.id}">Decline</button></div>`),
   ...ap.staff.map(r => `<div class="ap" id="ap-${r.id}">${av(sname(r.siteId))}<div class="t"><b>Staff · ${esc(sname(r.siteId))}</b><div class="mu sm">${r.count} × ${esc(r.role)}</div></div><button class="btn s p" data-a="stf-ok" data-id="${r.id}">${ic('check', 16)} Approve</button><button class="btn s g" data-a="stf-no" data-id="${r.id}">Decline</button></div>`)];
   const live = S.live !== false;
-  return `<section class="hero card" id="c-hero"><div><div class="eyebrow">Net profit · ${esc(mon())} so far</div><div class="big">${cu('net', f.net, 'lk')}</div><div class="mu">Sales ${cu('fsales', f.sales, 'lk')} minus expenses ${lk(f.exp)}</div>
+  return pageHead('Live board', 'All ' + S.sites.length + ' canteens · updating as sales come in', `<button class="btn" data-a="go" data-v="sales">${ic('chart', 16)} Sales report</button><button class="btn p" data-a="add-sale" data-id="">${ic('plus', 16)} Add sale</button>`) + `<section class="hero card" id="c-hero"><div><div class="eyebrow">Net profit · ${esc(mon())} so far</div><div class="big">${cu('net', f.net, 'lk')}</div><div class="mu">Sales ${cu('fsales', f.sales, 'lk')} minus expenses ${lk(f.exp)}</div>
     <div class="hstat">${ring(today / tgt, 96, 10, `<b class="disp" style="font-size:19px">${cu('tgtp', today / tgt * 100, 'pct')}</b>`)}<div><div class="mu sm">Today across all canteens</div><div class="disp" style="font-size:26px;font-weight:800">${cu('today', today, 'lk')}</div><div class="mu sm">of ${lk(tgt)} daily target</div></div></div></div>
     <div><div class="hrh"><b>Sales trend</b>${seg('range', [[7, '7 days'], [14, '14 days'], [30, '30 days']], UI.range, 'range')}</div>${lineChart('trend', days.map(d => ({ l: dayName(d.date), v: d.total })), 640, 230, inr)}<p class="mu sm" style="margin:6px 0 0">Move across the chart to see each day.</p></div></section>
   <section class="ticker card" aria-live="polite"><span class="livep ${live ? 'on' : ''}"><i></i>${live ? 'LIVE' : 'PAUSED'}</span><div class="tk">${TICKS.slice(0, 7).map(t => `<span class="tc ${Date.now() - t.ts < 1800 ? 'new' : ''}">${av(sname(t.siteId))}<b>${esc(short(sname(t.siteId)))}</b> +${inr(t.amt)} <em>${MODES[t.mode]} · ${ago(t.ts)}</em></span>`).join('') || `<span class="mu sm">${live ? 'Waiting for the next sale…' : 'Live sales are paused.'}</span>`}</div><button class="btn s" data-a="live">${ic(live ? 'pause' : 'play', 15)} ${live ? 'Pause' : 'Resume'}</button></section>
@@ -523,19 +612,48 @@ function detailView(s) {
     <div class="card"><h2>Day close</h2>${c ? `<p style="margin:0">Closed ${ago(c.ts)}. Expected ${inr(c.expected)}, counted ${inr(c.counted)}.</p><p class="${c.variance ? 'am' : 'gr'} b" style="margin:8px 0 0">${c.variance ? 'Variance ' + inr(c.variance) : 'Cash matched'}</p>` : '<p class="mu" style="margin:0">Not closed yet today.</p>'}</div></div></div>`;
 }
 
-// ===== admin: sales
-function salesView() {
-  const filt = x => UI.site === 'all' || x.siteId === UI.site, arr = S.sales.filter(x => inPeriod(x.date) && filt(x)), tot = sum(arr, x => x.amt), n = UI.period === 'today' ? 1 : UI.period === '7d' ? 7 : 30;
-  const cols = UI.period === 'today' ? S.sites.filter(s => UI.site === 'all' || s.id === UI.site).map(s => { const a = arr.filter(x => x.siteId === s.id); return { l: short(s.name), tip: s.name, total: sum(a, x => x.amt), upi: modeSum(a, 'upi'), cash: modeSum(a, 'cash'), card: modeSum(a, 'card') }; }) : dayCols(n, filt);
-  const by = S.sites.map(s => ({ s, v: sum(arr.filter(x => x.siteId === s.id), x => x.amt) })).sort((a, b) => b.v - a.v), mx = Math.max(...by.map(b => b.v), 1);
-  return pageHead('Sales', periodLabel() + ' · ' + (UI.site === 'all' ? 'all canteens' : esc(sname(UI.site))), `${seg('period', [['today', 'Today'], ['7d', '7 days'], ['30d', '30 days']], UI.period, 'period')}<select class="search" data-in="site" aria-label="Canteen">${siteOpts(UI.site, true)}</select><button class="btn" data-a="csv" data-k="sales">${ic('dl', 16)} CSV</button><button class="btn p" data-a="add-sale" data-id="">${ic('plus', 16)} Add sale</button>`) +
-    `<div class="kpis">${kpi('chart', 'var(--ac)', 'Total sales', cu('st', tot, 'lk'), arr.length + ' entries')}${['upi', 'cash', 'card'].map(m => kpi(MI[m], MC[m], MODES[m], cu('s' + m, modeSum(arr, m), 'lk'), Math.round(modeSum(arr, m) / (tot || 1) * 100) + '% of sales')).join('')}${kpi('target', 'var(--gr)', 'Daily average', cu('sda', tot / n, 'lk'), 'per day')}</div>
-    <div class="row"><div class="card" style="flex:2 1 560px" id="c-sbar"><h2>${UI.period === 'today' ? 'Today by canteen' : 'Daily sales'} ${seg('smode', [['all', 'All'], ['upi', 'UPI'], ['cash', 'Cash'], ['card', 'Card']], UI.smode, 'smode')}</h2>${bars(cols, 230, UI.smode)}<div style="margin-top:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">${legend()}<span class="mu sm">Hover or tap a bar for details</span></div></div>
-    <div class="card" style="flex:1 1 300px;text-align:center"><h2>Payment mix</h2><div style="display:grid;place-items:center">${donut(['upi', 'cash', 'card'].map(m => ({ l: MODES[m], v: modeSum(arr, m), c: MC[m] })), 200, periodLabel(), lk(tot))}</div><div style="display:flex;justify-content:center;margin-top:14px">${legend()}</div></div></div>
-    <div class="row"><div class="card" style="flex:1 1 380px"><h2>By canteen</h2>${by.map((b, i) => `<div class="hb" style="--i:${i}"><span>${esc(b.s.name)}</span>${bar(b.v / mx * 100, 'linear-gradient(90deg,#8B95FF,#FF9A3D)')}<b class="r">${lk(b.v)}</b></div>`).join('')}</div>
-    <div class="card ov" style="flex:1 1 420px"><h2>Latest entries</h2><table><thead><tr><th>When</th><th>Canteen</th><th>Mode</th><th class="r">Amount</th></tr></thead><tbody>${[...arr].sort((a, b) => b.ts - a.ts).slice(0, 9).map(x => `<tr class="${Date.now() - x.ts < 2000 ? 'fl' : ''}"><td>${dstr2(x.date)} <span class="mu sm">${timeOf(x.ts)}</span></td><td>${esc(sname(x.siteId))}</td><td><span class="nm" style="gap:6px;color:${MC[x.mode]}">${ic(MI[x.mode], 16)}<span style="color:var(--tx)">${MODES[x.mode]}</span></span></td><td class="r b">${inr(x.amt)}</td></tr>`).join('') || '<tr><td colspan="4" class="mu">No sales in this period.</td></tr>'}</tbody></table></div></div>`;
+// ===== custom dropdown
+const DDO = {};
+function dd(key, opts, cur, label) {
+  DDO[key] = { opts, cur }; const o = opts.find(x => x.v === cur) || opts[0];
+  return `<div class="dd" data-dd="${key}"><button type="button" class="ddb" data-a="dd-open" data-k="${key}" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(label)}: ${esc(o.l)}">${o.icon || ''}<span class="ddt"><em>${esc(label)}</em><b>${esc(o.l)}</b></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>`;
 }
+const siteDD = (key, cur) => dd(key, [{ v: 'all', l: 'All canteens', sub: S.sites.length + ' locations', icon: `<span class="ki" style="--c:var(--ac);width:30px;height:30px">${ic('store', 16)}</span>` }, ...S.sites.map(s => ({ v: s.id, l: s.name, sub: s.type, icon: av(s.name, 30) }))], cur, 'Canteen');
 
+// ===== admin: sales
+const PN = { today: 1, '7d': 7, '30d': 30 };
+function perSales(off, site) { const n = PN[UI.period], to = addDays(TODAY, -n * off), from = addDays(to, -(n - 1)), st = site || UI.site; return S.sales.filter(x => x.date >= from && x.date <= to && (st === 'all' || x.siteId === st)); }
+const pdelta = (a, b) => b ? (a - b) / b * 100 : null;
+const dchip = (d, vs) => d == null ? '' : `<span class="dl ${d >= 0 ? 'up' : 'dn'}" title="${esc(vs)}">${d >= 0 ? '▲' : '▼'} ${Math.abs(d).toFixed(1)}%</span>`;
+function mini(vals, col) { const w = 120, h = 36, mx = Math.max(...vals, 1); const pts = vals.map((v, i) => [(i * w / Math.max(1, vals.length - 1)).toFixed(1), (h - 3 - v / mx * (h - 6)).toFixed(1)]); return `<svg class="mini" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" style="stroke:${col}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`; }
+const VSL = () => ({ today: 'vs yesterday', '7d': 'vs previous 7 days', '30d': 'vs previous 30 days' }[UI.period]);
+function salesView() {
+  const filt = x => UI.site === 'all' || x.siteId === UI.site, arr = perSales(0), prev = perSales(1), tot = sum(arr, x => x.amt), ptot = sum(prev, x => x.amt), n = PN[UI.period];
+  const cols = UI.period === 'today' ? S.sites.filter(s => UI.site === 'all' || s.id === UI.site).map(s => { const a = arr.filter(x => x.siteId === s.id); return { l: short(s.name), tip: s.name, total: sum(a, x => x.amt), upi: modeSum(a, 'upi'), cash: modeSum(a, 'cash'), card: modeSum(a, 'card') }; }) : dayCols(n, filt);
+  const trend = dayCols(UI.period === 'today' ? 7 : n, filt), vOf = c => UI.smode === 'all' ? c.total : c[UI.smode];
+  const tgt = UI.site === 'all' ? sum(S.sites, s => s.target) : siteById(UI.site).target, tgtPeriod = tgt * n, best = cols.reduce((a, c) => vOf(c) > vOf(a) ? c : a, cols[0] || { l: '', total: 0 });
+  const by = S.sites.filter(s => UI.site === 'all' || s.id === UI.site).map(s => { const v = sum(perSales(0, s.id), x => x.amt), pv = sum(perSales(1, s.id), x => x.amt), days = dailyTotals(n).map(d => sum(salesOn(s.id, d.date), x => x.amt)), hit = days.filter(v => v >= s.target).length; return { s, v, d: pdelta(v, pv), hit, days }; }).sort((a, b) => b.v - a.v), mx = Math.max(...by.map(b => b.v), 1);
+  const upiShare = Math.round(modeSum(arr, 'upi') / (tot || 1) * 100), lead = by[0];
+  const ins = [[ 'upi', 'var(--upi)', upiShare + '% paid by UPI', 'Cash is ' + Math.round(modeSum(arr, 'cash') / (tot || 1) * 100) + '%, card ' + Math.round(modeSum(arr, 'card') / (tot || 1) * 100) + '%' ],
+    [ 'target', 'var(--gr)', (UI.period === 'today' ? 'Best canteen: ' : 'Best day: ') + best.tip, inr(vOf(best)) + (UI.smode === 'all' ? '' : ' in ' + MODES[UI.smode]) ],
+    UI.site === 'all' && lead ? [ 'store', 'var(--cash)', short(lead.s.name) + ' leads', Math.round(lead.v / (tot || 1) * 100) + '% of all sales' ] : [ 'chart', 'var(--cash)', Math.round(tot / (tgtPeriod || 1) * 100) + '% of target', inr(tot) + ' of ' + lk(tgtPeriod) ]];
+  const chartBody = UI.schart === 'line' && UI.period !== 'today' ? lineChart('strend', cols.map(c => ({ l: c.tip, v: vOf(c) })), 760, 260, inr) : bars(cols, 240, UI.smode, true);
+  return pageHead('Sales', periodLabel() + ' · ' + (UI.site === 'all' ? 'all canteens' : esc(sname(UI.site))), `<button class="btn" data-a="csv" data-k="sales">${ic('dl', 16)} Export</button><button class="btn p" data-a="add-sale" data-id="${UI.site === 'all' ? '' : UI.site}">${ic('plus', 16)} Add sale</button>`) +
+  `<div class="fbar card">${seg('period', [['today', 'Today'], ['7d', '7 days'], ['30d', '30 days']], UI.period, 'period')}${siteDD('ssite', UI.site)}<span class="fsp"></span>${UI.site !== 'all' || UI.smode !== 'all' ? `<button class="btn g s" data-a="sclear">${ic('x', 15)} Clear filters</button>` : ''}</div>
+  <section class="shero card"><div class="shl"><div class="eyebrow">Total sales · ${esc(periodLabel())}</div><div class="big">${cu('st', tot)}</div><div class="nm" style="gap:10px;flex-wrap:wrap">${dchip(pdelta(tot, ptot), VSL())}<span class="mu sm">${ptot ? VSL() + ' (' + lk(ptot) + ')' : ''}</span></div>
+    <div class="tgt"><div style="display:flex;justify-content:space-between" class="sm"><span class="mu">Target for the period</span><b>${Math.round(tot / (tgtPeriod || 1) * 100)}% of ${lk(tgtPeriod)}</b></div>${bar(tot / (tgtPeriod || 1) * 100, 'linear-gradient(90deg,#8B95FF,#FF9A3D)', 'lvl')}</div>
+    <div class="mu sm">${arr.length} entries · average entry ${inr(tot / (arr.length || 1))} · ${lk(tot / n)} per day</div></div>
+    <div class="ins">${ins.map(([i, c, t, s2]) => `<div class="in"><span class="ki" style="--c:${c}">${ic(i, 18)}</span><div><b>${esc(t)}</b><div class="mu sm">${esc(s2)}</div></div></div>`).join('')}</div></section>
+  <div class="mcs">${['upi', 'cash', 'card'].map(m => { const v = modeSum(arr, m), pv = modeSum(prev, m), on = UI.smode === m; return `<button class="mc card ${on ? 'sel' : ''}" style="--c:${MC[m]}" data-a="smode" data-v="${on ? 'all' : m}" aria-pressed="${on}"><div class="mch"><span class="ki" style="--c:${MC[m]}">${ic(MI[m], 18)}</span><b>${MODES[m]}</b>${dchip(pdelta(v, pv), VSL())}</div><div class="mcv">${cu('sm' + m, v)}</div><div class="mcf"><span class="mu sm">${Math.round(v / (tot || 1) * 100)}% of sales</span>${mini(trend.map(c => c[m]), MC[m])}</div><div class="mcbar"><i style="width:${v / (tot || 1) * 100}%"></i></div><span class="mct">${on ? 'Showing only ' + MODES[m] + ' · tap to show all' : 'Tap to show only ' + MODES[m]}</span></button>`; }).join('')}</div>
+  <div class="row"><div class="card" style="flex:2 1 600px" id="c-sbar"><h2><span>${UI.period === 'today' ? 'Today by canteen' : 'Daily sales'}${UI.smode !== 'all' ? ' · ' + MODES[UI.smode] : ''}</span>${UI.period === 'today' ? '' : seg('schart', [['bars', ic('chart', 15) + ' Bars'], ['line', ic('live', 15) + ' Line']], UI.schart, 'schart')}</h2>${chartBody}<div style="margin-top:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">${UI.smode === 'all' ? legend() : `<div class="leg"><span><i style="background:${MC[UI.smode]}"></i>${MODES[UI.smode]}</span></div>`}<span class="mu sm">Hover or tap for details</span></div></div>
+  <div class="card" style="flex:1 1 300px;text-align:center"><h2>Payment mix</h2><div style="display:grid;place-items:center">${donut(['upi', 'cash', 'card'].map(m => ({ l: MODES[m], v: modeSum(arr, m), c: MC[m] })), 200, periodLabel(), lk(tot))}</div><div style="display:flex;justify-content:center;margin-top:14px">${legend()}</div></div></div>
+  <div class="row"><div class="card" style="flex:1 1 440px"><h2>Canteen leaderboard <span class="mu sm">tap a canteen to filter</span></h2>${by.map((b, i) => `<button class="lb" style="--i:${i}" data-a="sitefilter" data-v="${UI.site === b.s.id ? 'all' : b.s.id}" aria-pressed="${UI.site === b.s.id}"><span class="rk rk${i + 1}">${i + 1}</span>${av(b.s.name, 34)}<span class="lbm"><span class="lbt"><b>${esc(b.s.name)}</b><b>${lk(b.v)}</b></span>${bar(b.v / mx * 100, 'linear-gradient(90deg,#8B95FF,#FF9A3D)')}<span class="lbt mu sm"><span>${Math.round(b.v / (tot || 1) * 100)}% of sales · target hit ${b.hit}/${n} ${n === 1 ? 'day' : 'days'}</span>${dchip(b.d, VSL())}</span></span></button>`).join('')}</div>
+  <div class="card" style="flex:1 1 440px"><h2>Entries <span class="mu sm">${arr.length} in period</span></h2><div class="eflt"><div class="iw" style="flex:1;min-width:160px">${ic('search', 17)}<input class="search" style="width:100%;padding-left:42px" id="eq" data-in="eq" placeholder="Search canteen or amount" value="${esc(UI.eq)}" aria-label="Search entries"></div>${chips([['all', 'All'], ['upi', 'UPI'], ['cash', 'Cash'], ['card', 'Card']], UI.emode, 'emode')}</div><div id="elist">${entriesList()}</div></div></div>`;
+}
+function entriesList() {
+  const q = UI.eq.toLowerCase(), l = perSales(0).filter(x => (UI.emode === 'all' || x.mode === UI.emode) && (!q || (sname(x.siteId) + ' ' + x.amt).toLowerCase().includes(q))).sort((a, b) => b.ts - a.ts), sh = l.slice(0, UI.elimit);
+  return sh.map(x => `<div class="er ${Date.now() - x.ts < 2500 ? 'fl' : ''}"><span class="ki" style="--c:${MC[x.mode]}">${ic(MI[x.mode], 17)}</span><span style="flex:1;min-width:0"><b>${esc(sname(x.siteId))}</b><span class="mu sm" style="display:block">${MODES[x.mode]} · ${dstr2(x.date)} ${timeOf(x.ts)}</span></span><b class="disp">${inr(x.amt)}</b></div>`).join('') + (l.length > sh.length ? `<button class="btn s" style="width:100%;margin-top:12px" data-a="emore">Show more (${l.length - sh.length} left)</button>` : '') || '<p class="mu" style="margin:0">No entries match.</p>';
+}
 // ===== admin: stock
 const sugg = (s, it) => Math.max(it.step, Math.ceil((needOf(s, it) - haveOf(s.id, it.id)) / it.step) * it.step);
 const askedSet = sid => { const a = new Set(); S.stockReqs.filter(r => r.siteId === sid && (r.status === 'pending' || r.status === 'ordered')).forEach(r => r.lines.forEach(l => a.add(l.id))); return a; };
@@ -555,7 +673,7 @@ function stockView() {
 function peopleView() {
   let body = '';
   if (UI.peopleTab === 'board') body = `<p class="hint">${ic('grip', 16)} Drag a person to another canteen to move them. Open a person to swap instead.</p><div class="sb">${S.sites.map(s => { const st = staffOf(s.id), short_ = st.length < s.need; return `<div class="kc" data-drop="${s.id}" data-accept="staff" aria-label="${esc(s.name)}"><div class="kch"><span class="nm" style="color:var(--tx);font-weight:800;font-size:14px">${esc(short(s.name))}</span>${pill(st.length + ' / ' + s.need, short_ ? 'r' : 'g')}</div>${st.map(p => `<div class="dc" data-drag="${p.id}" data-kind="staff" style="padding:10px"><div class="nm">${av(p.name, 32)}<div style="flex:1;min-width:0"><b>${esc(p.name)}</b><div class="mu sm">${esc(p.role)}</div></div><i class="d" style="width:9px;height:9px;border-radius:50%;background:${attOf(p) === 'Present' ? 'var(--gr)' : 'var(--am)'}" title="${attOf(p)}"></i></div></div>`).join('')}${short_ ? `<p class="rd sm b" style="padding:0 6px">Needs ${s.need - st.length} more</p>` : ''}</div>`; }).join('')}</div>`;
-  if (UI.peopleTab === 'dir') body = `<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px"><input class="search" id="pq" data-in="pq" placeholder="Search name or role" value="${esc(UI.pq)}" aria-label="Search people"><select class="search" data-in="site" aria-label="Canteen">${siteOpts(UI.site, true)}</select></div><div class="card ov" id="plist">${peopleList()}</div>`;
+  if (UI.peopleTab === 'dir') body = `<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px"><input class="search" id="pq" data-in="pq" placeholder="Search name or role" value="${esc(UI.pq)}" aria-label="Search people">${siteDD('psite', UI.site)}</div><div class="card ov" id="plist">${peopleList()}</div>`;
   if (UI.peopleTab === 'att') body = `<div class="grid">${S.sites.map(s => `<div class="card"><h2>${esc(s.name)} ${pill(presentOf(s.id) + ' / ' + s.need, presentOf(s.id) < s.need ? 'a' : 'g')}</h2>${staffOf(s.id).map(p => attRow(p)).join('')}</div>`).join('')}</div>`;
   if (UI.peopleTab === 'pay') { const tot = sum(S.people, p => p.pay), paid = sum(S.people.filter(p => p.paid), p => p.pay); body = `<div class="card" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-bottom:18px">${ring(paid / tot, 120, 12, `<b class="disp" style="font-size:22px">${cu('payp', paid / tot * 100, 'pct')}</b><br><span class="mu sm">paid</span>`, 'var(--gr)')}<div style="flex:1;min-width:220px"><div class="eyebrow">Payroll · ${esc(mon())}</div><div class="disp" style="font-size:30px;font-weight:800;margin:6px 0">${cu('payt', tot, 'lk')}</div><div class="mu">Paid ${lk(paid)} · still due <b class="am">${lk(tot - paid)}</b> for ${S.people.filter(p => !p.paid).length} people</div></div><div class="chips"><button class="btn p" data-a="pay-all">${ic('check', 16)} Pay everyone due</button><button class="btn" data-a="csv" data-k="payroll">${ic('dl', 16)} CSV</button></div></div><div class="card ov"><table><thead><tr><th>Name</th><th>Canteen</th><th>Days</th><th class="r">Salary</th><th>Status</th><th></th></tr></thead><tbody>${[...S.people].sort((a, b) => a.siteId.localeCompare(b.siteId)).map(p => `<tr><td><div class="nm">${av(p.name, 32)}<div><b>${esc(p.name)}</b><div class="mu sm">${esc(p.role)}</div></div></div></td><td>${esc(sname(p.siteId))}</td><td>${p.days}/26</td><td class="r b">${inr(p.pay)}</td><td>${p.paid ? pill('Paid', 'g') : pill('Due', 'a')}</td><td class="r">${p.paid ? '' : `<button class="btn s" data-a="pay-one" data-id="${p.id}">Mark paid</button>`}</td></tr>`).join('')}</tbody></table></div>`; }
   if (UI.peopleTab === 'req') body = `<div class="col">${[...S.staffReqs].sort((a, b) => b.ts - a.ts).map(r => `<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div class="nm">${av(sname(r.siteId))}<div><b>${esc(sname(r.siteId))}</b> ${stPill(r.status)}<div class="mu sm">${r.count} × ${esc(r.role)} · ${ago(r.ts)}</div></div></div>${r.status === 'pending' ? `<div class="chips"><button class="btn s p" data-a="stf-ok" data-id="${r.id}">Approve</button><button class="btn s g" data-a="stf-no" data-id="${r.id}">Decline</button></div>` : ''}</div>`).join('') || '<div class="card mu">No staff requests.</div>'}</div>`;
@@ -604,7 +722,7 @@ function menuView() {
 function todayView() {
   const s = siteById(UI.siteId), t = todayTotal(s.id), arr = salesOn(s.id, TODAY), c = S.closes[s.id + '|' + TODAY], h = health(s.id);
   const inc = S.stockReqs.filter(r => r.siteId === s.id && r.status === 'ordered'), wait = S.stockReqs.filter(r => r.siteId === s.id && r.status === 'pending'), sw = S.staffReqs.filter(r => r.siteId === s.id && r.status === 'pending');
-  return `<section class="hero card"><div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">${ring(t / s.target, 168, 16, `<b class="disp" style="font-size:34px">${cu('tp', t / s.target * 100, 'pct')}</b><br><span class="mu sm">of today’s target</span>`)}<div><div class="eyebrow">${esc(s.name)} · ${c ? 'day closed' : 'open'}</div><div class="big">${cu('tt', t)}</div><div class="mu">target ${inr(s.target)} · ${inr(Math.max(0, s.target - t))} to go</div><div class="chips" style="margin-top:16px"><button class="btn p" data-a="go" data-v="ssales" ${c ? 'disabled' : ''}>${ic('plus', 16)} Record a sale</button><button class="btn" data-a="go" data-v="sstock">${ic('box', 16)} Stock</button></div></div></div>
+  return pageHead('Today', esc(s.name) + ' · ' + esc(s.type), '') + `<section class="hero card"><div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">${ring(t / s.target, 168, 16, `<b class="disp" style="font-size:34px">${cu('tp', t / s.target * 100, 'pct')}</b><br><span class="mu sm">of today’s target</span>`)}<div><div class="eyebrow">${esc(s.name)} · ${c ? 'day closed' : 'open'}</div><div class="big">${cu('tt', t)}</div><div class="mu">target ${inr(s.target)} · ${inr(Math.max(0, s.target - t))} to go</div><div class="chips" style="margin-top:16px"><button class="btn p" data-a="go" data-v="ssales" ${c ? 'disabled' : ''}>${ic('plus', 16)} Record a sale</button><button class="btn" data-a="go" data-v="sstock">${ic('box', 16)} Stock</button></div></div></div>
     <div style="display:grid;place-items:center">${donut(['upi', 'cash', 'card'].map(m => ({ l: MODES[m], v: modeSum(arr, m), c: MC[m] })), 200, 'Today', inr(t))}<div style="margin-top:14px">${legend()}</div></div></section>
     <div class="kpis">${kpi('users', 'var(--gr)', 'Staff present', cu('sp', presentOf(s.id), 'n') + ' / ' + s.need, presentOf(s.id) < s.need ? 'short by ' + (s.need - presentOf(s.id)) : 'fully staffed', presentOf(s.id) < s.need ? 'am' : 'gr')}${kpi('box', 'var(--am)', 'Stock health', cu('sh', h, 'pct'), lowItems(s.id).length + ' items low', h < 60 ? 'am' : '')}${kpi('cash', 'var(--cash)', 'Cash in drawer', cu('sc', modeSum(arr, 'cash')), 'deposit at close')}</div>
     <div class="row"><div class="card" style="flex:1 1 360px"><h2>Incoming stock ${pill(inc.length, inc.length ? 'b' : 'g')}</h2>${inc.map(r => `<div class="ap" id="ap-${r.id}"><span class="ki" style="--c:var(--bl)">${ic('truck', 18)}</span><div class="t"><b>On the way</b><div class="mu sm">${reqLines(r)}</div></div><button class="btn s p" data-a="recv" data-id="${r.id}">${ic('check', 15)} Received</button></div>`).join('') || '<p class="mu" style="margin:0">Nothing on the way.</p>'}</div>
@@ -644,7 +762,7 @@ function sspendView() {
 }
 const VIEWS = { live: liveView, canteens: canteensView, sales: salesView, stock: stockView, people: peopleView, money: moneyView, vendors: vendorsView, menu: menuView, today: todayView, ssales: ssalesView, sstock: sstockView, steam: steamView, sspend: sspendView };
 
-Object.assign(UI, { range: 14, smode: 'all', mode: 'upi', scat: 'Vegetables', spaid: 'Cash', stockTab: 'board', peopleTab: 'board' });
+Object.assign(UI, { schart: 'bars', eq: '', emode: 'all', elimit: 12, range: 14, smode: 'all', mode: 'upi', scat: 'Vegetables', spaid: 'Cash', stockTab: 'board', peopleTab: 'board' });
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let TICKS = [], PREV = {}, SEGP = {}, lastView = null;
 // ===== helpers
@@ -671,18 +789,19 @@ function outThen(el, fn) { const c = el && el.closest('.ap,.dc'); if (c && !RM) 
 function render(pulse) {
   document.documentElement.dataset.theme = S.theme; hideTip();
   const root = $('#app'), ae = document.activeElement, keep = ae && ae.id, selS = ae && ae.selectionStart, keepVal = ae && ae.id === 'amt' ? ae.value : null;
-  if (!UI.role) { root.innerHTML = aurora() + loginView(); lastView = null; return; }
+  if (!UI.role) { root.innerHTML = aurora() + loginView(); lastView = null; document.title = 'Sign in · Minnal Foods'; countUps(true); return; }
   if (UI.role === 'site' && !siteById(UI.siteId)) { UI.role = null; return render(); }
   if (!VIEWS[UI.view] || (UI.role === 'admin') !== ADMIN_NAV.some(n => n[0] === UI.view)) UI.view = UI.role === 'admin' ? 'live' : 'today';
   const key = UI.view + '|' + (UI.canteen || '') + '|' + UI.stockTab + UI.peopleTab + UI.moneyTab, enter = key !== lastView; lastView = key;
   const amtVal = $('#amt') ? $('#amt').value : '';
   root.innerHTML = aurora() + shell(VIEWS[UI.view]());
+  const nv = (UI.role === 'admin' ? ADMIN_NAV : SITE_NAV).find(n => n[0] === UI.view); document.title = (UI.canteen && UI.view === 'canteens' ? sname(UI.canteen) : nv ? (nv[0] === 'live' ? 'Live board' : nv[1]) : '') + ' · Minnal Foods';
   const main = $('#main');
   if (enter && !RM) { main.classList.add('enter'); $$('#main .card, #main .pg').forEach((e, i) => e.style.setProperty('--i', Math.min(i, 14))); setTimeout(() => main.classList.remove('enter'), 2200); }
   if (pulse && !RM) { const c = document.getElementById(pulse); if (c) { c.classList.add('enter'); setTimeout(() => c.classList.remove('enter'), 1800); } }
   if (amtVal && $('#amt')) { $('#amt').value = amtVal; updAdd(); }
   countUps(enter); placeSegs();
-  if (keep === 'pq' || keep === 'amt' || keep === 'sx-a') { const e = document.getElementById(keep); if (e) { e.focus(); try { e.setSelectionRange(selS, selS); } catch (x) { } } }
+  if (keep === 'pq' || keep === 'amt' || keep === 'sx-a' || keep === 'eq') { const e = document.getElementById(keep); if (e) { e.focus(); try { e.setSelectionRange(selS, selS); } catch (x) { } } }
 }
 const aurora = () => '<div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>';
 const TW = []; let twRun = false;
@@ -710,7 +829,7 @@ function confetti(n) {
 }
 
 // ===== live ticker
-function busy() { const a = document.activeElement; return !!($('#modal') || $('#drawer') || DRAG || (a && /INPUT|SELECT|TEXTAREA/.test(a.tagName)) || TIPON); }
+function busy() { const a = document.activeElement; return !!($('.ddm') || $('#modal') || $('#drawer') || DRAG || (a && /INPUT|SELECT|TEXTAREA/.test(a.tagName)) || TIPON); }
 function tick() {
   if (S.live === false || document.hidden || UI.role !== 'admin') return;
   const open = S.sites.filter(s => !isClosed(s.id)); if (!open.length) return;
@@ -740,7 +859,10 @@ function personModal(id) {
 function updAdd() { const b = $('#addbtn'); if (b) { const a = num(val('amt')); b.textContent = a ? `Add ${inr(a)} ${MODES[UI.mode]} entry` : `Add ${MODES[UI.mode]} entry`; } }
 const ACT = {
   login(e) { UI.role = e.dataset.r; UI.siteId = e.dataset.id || null; UI.view = UI.role === 'admin' ? 'live' : 'today'; UI.canteen = null; saveUI(); render(); },
-  logout() { UI.role = null; saveUI(); render(); },
+  logout() { UI.role = null; UI.siteId = null; saveUI(); render(); toast('Signed out'); },
+  'pw-eye'(e) { const i = $('#l-p'), on = i.type === 'password'; i.type = on ? 'text' : 'password'; e.textContent = on ? 'Hide' : 'Show'; e.setAttribute('aria-pressed', on); e.setAttribute('aria-label', on ? 'Hide password' : 'Show password'); },
+  forgot() { openModal('Forgot password', '<p style="margin-top:0">Ask your admin to reset your password. In this prototype every demo account uses <b>' + DEMO_PW + '</b>.</p>', null); },
+  demo(e) { const u = $('#l-u'), p = $('#l-p'), em = e.dataset.u; u.value = ''; p.value = ''; let i = 0; const t = setInterval(() => { i++; u.value = em.slice(0, i); if (i >= em.length) { clearInterval(t); p.value = DEMO_PW; setTimeout(doLogin, 180); } }, RM ? 0 : 18); },
   go(e) { go(e.dataset.v); },
   goto(e) { UI.view = e.dataset.v; UI.canteen = e.dataset.id || null; saveUI(); closeDrawer(); render(); },
   theme() { S.theme = S.theme === 'dark' ? 'light' : 'dark'; commit(); },
@@ -751,6 +873,13 @@ const ACT = {
   range(e) { UI.range = +e.dataset.v; render('c-hero'); },
   period(e) { UI.period = e.dataset.v; render('c-sbar'); },
   smode(e) { UI.smode = e.dataset.v; render('c-sbar'); },
+  schart(e) { UI.schart = e.dataset.v; render('c-sbar'); },
+  sitefilter(e) { UI.site = e.dataset.v; render('c-sbar'); },
+  sclear() { UI.site = 'all'; UI.smode = 'all'; render('c-sbar'); },
+  emode(e) { UI.emode = e.dataset.v; UI.elimit = 12; e.parentNode.querySelectorAll('.chip').forEach(c => { c.classList.toggle('on', c === e); c.setAttribute('aria-pressed', c === e); }); $('#elist').innerHTML = entriesList(); },
+  emore() { UI.elimit += 12; $('#elist').innerHTML = entriesList(); },
+  'dd-open'(e) { ddToggle(e); },
+  'dd-pick'(e) { const k = e.dataset.k, v = e.dataset.v; ddClose(); DDH[k](v); },
   stab(e) { UI.stockTab = e.dataset.v; render(); }, ptab(e) { UI.peopleTab = e.dataset.v; render(); }, mtab(e) { UI.moneyTab = e.dataset.v; render(); },
   xk(e) { UI.xk = e.dataset.v; render(); }, vf(e) { UI.vf = e.dataset.v; render(); }, mcat(e) { UI.mcat = e.dataset.v; render(); },
   mode(e) { UI.mode = e.dataset.v; segLocal(e); updAdd(); },
@@ -816,6 +945,43 @@ function addSale(sid, m) {
   logit(sname(sid) + ' recorded ' + inr(tot), 'o'); closeModal(); commit(inr(tot) + ' recorded for ' + sname(sid));
   const s = siteById(sid), t = todayTotal(sid); if (t >= s.target && t - tot < s.target) { confetti(); toast('Target reached at ' + s.name + '!'); }
 }
+
+// ===== dropdown behaviour
+const DDH = { ssite: v => { UI.site = v; render('c-sbar'); toast(v === 'all' ? 'Showing all canteens' : 'Showing ' + sname(v)); }, psite: v => { UI.site = v; render(); } };
+function ddClose(focus) { const m = $('.ddm'); if (!m) return; const b = m.parentNode.querySelector('.ddb'); b.setAttribute('aria-expanded', 'false'); m.remove(); if (focus) b.focus(); }
+function ddToggle(btn) {
+  const open = btn.getAttribute('aria-expanded') === 'true'; ddClose(); if (open) return;
+  const k = btn.dataset.k, o = DDO[k], m = document.createElement('div'); m.className = 'ddm'; m.setAttribute('role', 'listbox');
+  const opt = (x, i) => `<button type="button" class="ddo" role="option" style="--i:${i}" aria-selected="${x.v === o.cur}" data-a="dd-pick" data-k="${k}" data-v="${esc(x.v)}">${x.icon || ''}<span class="ddx"><b>${esc(x.l)}</b>${x.sub ? `<em>${esc(x.sub)}</em>` : ''}</span><span class="ok" style="flex:0">${ic('check', 16)}</span></button>`;
+  m.innerHTML = (o.opts.length > 6 ? '<input type="text" placeholder="Type to filter" aria-label="Filter options" class="ddq">' : '') + '<div class="ddl">' + o.opts.map(opt).join('') + '</div>';
+  btn.parentNode.appendChild(m); btn.setAttribute('aria-expanded', 'true');
+  const r = m.getBoundingClientRect(); if (r.right > innerWidth - 8) m.classList.add('r');
+  const q = m.querySelector('.ddq'); if (q) q.addEventListener('input', () => { const t = q.value.toLowerCase(); m.querySelector('.ddl').innerHTML = o.opts.filter(x => (x.l + ' ' + (x.sub || '')).toLowerCase().includes(t)).map(opt).join('') || '<p class="mu sm" style="padding:8px">No match</p>'; });
+  (q || m.querySelector('[aria-selected=true]') || m.querySelector('.ddo')).focus();
+}
+document.addEventListener('keydown', e => {
+  const m = $('.ddm'); if (!m) return;
+  const opts = [...m.querySelectorAll('.ddo')], i = opts.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown') { e.preventDefault(); (opts[i + 1] || opts[0]).focus(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); (opts[i - 1] || opts[opts.length - 1]).focus(); }
+  else if (e.key === 'Escape') { e.stopPropagation(); ddClose(true); }
+  else if (e.key === 'Tab') ddClose();
+}, true);
+document.addEventListener('pointerdown', e => { if ($('.ddm') && !e.target.closest('.dd')) ddClose(); });
+
+// ===== sign in
+let REMEMBER = true;
+function saveUI() { try { if (REMEMBER || !UI.role) localStorage.setItem(KEY + '-ui', JSON.stringify({ role: UI.role, siteId: UI.siteId, view: UI.view })); else localStorage.removeItem(KEY + '-ui'); } catch (e) { } }
+function doLogin() {
+  const u = val('l-u').toLowerCase(), p = $('#l-p').value, err = $('#lerr'), btn = $('#lbtn'), card = $('.lcard'); if (!btn || btn.disabled) return;
+  const fail = m => { err.textContent = m; card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); };
+  if (!u || !p) return fail(!u ? 'Enter your email.' : 'Enter your password.');
+  const a = ACCTS().find(x => x.u === u);
+  if (!a || p !== DEMO_PW) return fail('That email and password do not match. Try a demo account below.');
+  err.textContent = ''; btn.disabled = true; btn.innerHTML = '<span class="spin" aria-hidden="true"></span> Signing in…'; REMEMBER = $('#l-r').checked;
+  setTimeout(() => { UI.role = a.r; UI.siteId = a.id || null; UI.view = a.r === 'admin' ? 'live' : 'today'; UI.canteen = null; saveUI(); render(); toast('Welcome, ' + (a.r === 'admin' ? 'Admin' : a.n)); }, RM ? 0 : 750);
+}
+document.addEventListener('submit', e => { if (e.target.id === 'lf') { e.preventDefault(); doLogin(); } });
 
 // ===== drag and drop (mouse, pen and touch long-press)
 let DRAG = null, NOCLICK = false;
@@ -935,6 +1101,7 @@ document.addEventListener('input', ev => {
   const t = ev.target, k = t.dataset && t.dataset.in;
   if (k === 'pq') { UI.pq = t.value; const l = $('#plist'); if (l) l.innerHTML = peopleList(); }
   if (k === 'site') { UI.site = t.value; render(); }
+  if (k === 'eq') { UI.eq = t.value; UI.elimit = 12; const l = $('#elist'); if (l) l.innerHTML = entriesList(); }
   if (t.id === 'amt') updAdd();
   if (t.id === 'cl-c') { const m = $('#cl-v'); if (m) { const sid = UI.siteId, exp = modeSum(salesOn(sid, TODAY), 'cash') - sum(S.expenses.filter(x => x.siteId === sid && x.date === TODAY && x.paidBy === 'Cash'), x => x.amt), d = num(t.value) - exp; m.className = 'b ' + (d ? 'am' : 'gr'); m.textContent = d ? (d < 0 ? 'Short by ' : 'Over by ') + inr(Math.abs(d)) : 'Cash matches'; } }
 });
